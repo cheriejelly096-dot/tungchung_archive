@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>東涌田野檔案 · 莫樹齡</title>
+<style>
+:root{--board:#e7d9bd;--paper:#f9f2e3;--folder:#e3cfa4;--ink:#3a3126;--muted:#8a765c;
+      --red:#b15346;--line:#c6b392;--wood:#c8ab80}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"STKaiti","KaiTi","Noto Sans TC",sans-serif;font-size:13px;line-height:1.6;min-height:100vh;
+ background-color:var(--board);background-image:radial-gradient(rgba(140,115,80,.18) 1px,transparent 1px);background-size:15px 15px}
+header{background:rgba(249,242,227,.92);border-bottom:1px solid var(--line);padding:11px 22px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+header .id{font-family:ui-monospace,monospace;letter-spacing:1px;color:var(--muted)}
+header b{color:var(--red);font-weight:500}
+.board{max-width:1120px;margin:24px auto;padding:0 20px 40px;display:grid;grid-template-columns:238px 1fr;gap:22px}
+.index{background:var(--folder);border:1px solid #bda782;border-radius:3px;padding:16px;box-shadow:2px 4px 0 rgba(110,85,50,.12);max-height:calc(100vh - 90px);overflow:auto;position:sticky;top:16px}
+.index h1{font-size:16px;margin:0 0 3px}
+.index .sub{font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:14px}
+.tab{display:block;width:100%;text-align:left;border:1px solid transparent;background:#f2e5ca;border-radius:2px;padding:6px 9px;margin-bottom:4px;cursor:pointer;font:inherit;font-size:11px;color:#5c4a34;text-decoration:none}
+.tab.on{background:var(--paper);border-color:#bda782;box-shadow:inset 3px 0 0 var(--red);color:var(--red)}
+.note{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:24px 26px;box-shadow:3px 5px 0 rgba(110,85,50,.10);transform:rotate(.25deg)}
+.tape{position:absolute;top:-11px;left:46%;width:120px;height:23px;background:rgba(226,208,170,.78);border:1px solid #c1ac86;transform:rotate(-2deg)}
+.clip{position:absolute;right:18px;top:-14px;width:26px;height:38px;border:2px solid #9b9484;border-radius:12px}
+.stamp{position:absolute;right:22px;top:20px;color:var(--red);border:2px double var(--red);padding:3px 8px;font-size:13px;letter-spacing:2px;transform:rotate(-8deg);opacity:.72}
+.no{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:2px;color:var(--muted)}
+.note h2{font-size:21px;margin:6px 0 2px;font-weight:500}
+#metaLine{font-size:11px;color:var(--muted);margin-bottom:14px;border-bottom:1px dashed var(--line);padding-bottom:9px}
+nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px}
+nav button{background:var(--folder);border:1px solid #bda782;border-bottom:none;border-radius:4px 4px 0 0;padding:7px 12px;cursor:pointer;font:inherit;font-size:11px;color:#6a573d}
+nav button.on{background:var(--paper);color:var(--red);box-shadow:inset 0 3px 0 var(--red)}
+.stats{display:flex;gap:9px;flex-wrap:wrap;margin:2px 0 16px}
+.stat{background:#f4e7cd;border:1px solid #cbb590;padding:8px 11px;font-size:11px;transform:rotate(-.8deg);min-width:104px}
+.stat b{display:block;font-size:18px;color:var(--red);font-weight:500}
+.stat span{color:var(--muted)}
+.panel{display:none}.panel.on{display:block}
+#cloud{line-height:2.3}
+#cloud span{margin-right:13px;border-bottom:1px solid #d0bd9b;padding:0 2px}
+table{width:100%;border-collapse:collapse;background:#f7edd6;border:1px solid #cbb590;font-size:12px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #d8c7a4}
+th{background:#efdfbe;color:#7b684e;font-weight:500}
+.bar{display:inline-block;height:8px;background:var(--red);border-radius:4px;vertical-align:middle}
+.ccard{background:#f4e7cd;border:1px solid #cbb590;padding:9px 12px;margin-bottom:8px}
+.ccard h3{margin:0 0 4px;font-size:12px;color:var(--red);font-weight:500}
+.ccard p{margin:2px 0;font-size:12px;color:#5c4a34}
+mark{background:#f3dda1;padding:0 2px}
+.netbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font-size:11px;color:var(--muted)}
+.netbar button{background:var(--folder);border:1px solid #bda782;border-radius:3px;padding:5px 10px;cursor:pointer;font:inherit;font-size:11px;color:#6a573d}
+.netbar button.on{background:var(--paper);color:var(--red);box-shadow:inset 0 2px 0 var(--red)}
+#net{width:100%;height:auto;background:#f3e8d2;border:1px dashed #bda782}
+#net .nd{cursor:grab}
+#net .lb{font-size:11px;fill:#3a3126;pointer-events:none}
+#net .dim{opacity:.13}
+.note-box{background:#f4e7cd;border:1px solid #cbb590;padding:14px 16px;font-size:12px}
+.note-box p{margin:5px 0}
+code{background:#ead9b8;padding:2px 5px;border-radius:3px;font-size:11px}
+.theme{font-size:10px;color:var(--muted);margin-left:6px}
+@media(max-width:780px){.board{grid-template-columns:1fr}.index{position:static;max-height:none}.clip{display:none}}
+</style>
+</head><body><header><span>東涌田野檔案室　<span class="id">CASE / T03D08-P01</span></span><span><b>檔案 24</b> / 39　·　莫家村</span></header><div class="board">
+<aside class="index"><h1>檔案索引</h1><div class="sub">PERSON INDEX / TUNG CHUNG</div><a class="tab" href="T0303_-P01.html">孔吉祥</a>
+<a class="tab" href="T0303_-P02.html">楊先生</a>
+<a class="tab" href="T0303_-P03.html">孔伯</a>
+<a class="tab" href="T0303_-P04.html">馮嬌</a>
+<a class="tab" href="T0303_-P05.html">鍾老太（原姓羅）</a>
+<a class="tab" href="T0303_-P06.html">張美拉</a>
+<a class="tab" href="T0303_-P07.html">孔太</a>
+<a class="tab" href="T0303_-R01.html">孔照臨</a>
+<a class="tab" href="T03D02-P01.html">何金娣</a>
+<a class="tab" href="T03D02-P02.html">李先生（福記號老闆）</a>
+<a class="tab" href="T03D02-P03.html">鄺太</a>
+<a class="tab" href="T03D02-P04.html">李老太（本姓鄭）</a>
+<a class="tab" href="T03D02-P05.html">何福林（何伯）</a>
+<a class="tab" href="T03D02-P06.html">鄭滿洪</a>
+<a class="tab" href="T03D02-R01.html">李老太新抱</a>
+<a class="tab" href="T03D06-P01.html">羅際群</a>
+<a class="tab" href="T03D06-P02.html">羅張氏（婆婆）</a>
+<a class="tab" href="T03D06-P03.html">李婆婆（羅門李氏）</a>
+<a class="tab" href="T03D06-P04.html">羅錦輝（原名羅金帶）</a>
+<a class="tab" href="T03D06-P05.html">羅錦輝之母</a>
+<a class="tab" href="T03D06-P06.html">余錦輝（余伯）</a>
+<a class="tab" href="T03D06-P07.html">郭婆婆</a>
+<a class="tab" href="T03D06-P08.html">李婆婆</a>
+<a class="tab on" href="T03D08-P01.html">莫樹齡</a>
+<a class="tab" href="T03D08-R01.html">莫羅玉妹</a>
+<a class="tab" href="T03D08-R02.html">吳嬸</a>
+<a class="tab" href="T03D08-R03.html">郭婆婆</a>
+<a class="tab" href="T03D04-P01.html">黃家圍（宗教設施描述）</a>
+<a class="tab" href="T03D04-P02.html">黃家圍老婦（70餘歲）</a>
+<a class="tab" href="T03D04-P03.html">黃太（石榴灣人，姓李）</a>
+<a class="tab" href="T03D04-P04.html">黃偉民</a>
+<a class="tab" href="T03D04-P05.html">黃先生及黃太</a>
+<a class="tab" href="T03D04-P06.html">黃先生之兒子</a>
+<a class="tab" href="T03D04-P07.html">黃樹生（神位記述）</a>
+<a class="tab" href="T03D04-P08.html">黃樹根</a>
+<a class="tab" href="T03D04-P09.html">黃樹根之兒子</a>
+<a class="tab" href="T03D04-P10.html">黃結林</a>
+<a class="tab" href="T03D04-P11.html">黃結林之女兒</a>
+<a class="tab" href="T03D04-P12.html">黃先生（12/2/92）</a></aside>
+<section class="note"><div class="tape"></div><div class="clip"></div><div class="stamp">已歸檔</div>
+  <div class="no">ARCHIVE BOARD / T03D08-P01</div>
+  <h2>莫樹齡</h2>
+  <div id="metaLine"></div>
+  <nav>
+    <button data-tab="cloud" class="on">詞語剪報</button>
+    <button data-tab="table">頻率卡</button>
+    <button data-tab="conc">對照片段</button>
+    <button data-tab="network">關係線</button>
+    <button data-tab="about">檔案說明</button>
+  </nav>
+  <main>
+    <div class="stats" id="stats"></div>
+    <section class="panel on" id="cloud"></section>
+    <section class="panel" id="table"></section>
+    <section class="panel" id="conc"></section>
+    <section class="panel" id="network">
+      <div class="netbar"><button data-mode="both" class="on">Both layers</button><button data-mode="village">Village layer</button><button data-mode="person">Person layer</button><button id="netReset">Reset layout</button><span>線越粗＝關聯越強；節點可拖曳移動</span></div>
+      <svg id="net" viewBox="0 0 800 680" role="img" aria-label="Village and person network"></svg>
+    </section>
+    <section class="panel" id="about"></section>
+  </main>
+</section></div>
+<script>
+const D = {"record_id": "T03D08-P01", "person": "莫樹齡", "village": "莫家村", "age": "65", "house": "32號", "page": "2–18", "interview": "P2–P18；22.2.92；7.3.92", "source": "T03D08_Text_Analysis.xlsx", "source_doc": "T03D08 ocr.docx", "fields": [["居住狀況", "退休公務員，前任職漁農署；住堅尼地道；莫家村32號住11年；夫婦住一樓，兒女住樓上"], ["家庭親屬", "太太莫羅玉妹（60歲，石榴埔嫁來）；四子四女：麗雲33、麗棠30、麗歡27、禮屏25、麗珊22、禮熾20、禮奇18、禮斌16；大女等住屯門蝴蝶邨／青衣長發邨；兩幼子在梅窩讀中學"], ["工作生活", "村代表（任職五年）；村長義務無報酬；族田荒廢；太太受僱香港中文大學考古隊當泥工"], ["宗教及文化", "莫氏宗族23代；三房；莫裕生堂（1919建、1973重修、1981落成）；清明重陽祭祖；炮會（裕慶堂／同義堂）；侯王誕；伯公、大王爺、土地財神、灶君、觀音；婚名 / 月名、字輩；過繼；分家"], ["人物關鍵詞", "村長；莫裕生堂；祭祖；分家；過繼；炮會"]], "tokens": 43, "unique": 35, "results": [{"word": "莫裕生堂", "count": 2, "theme": "宗教信仰"}, {"word": "莫家村", "count": 2, "theme": "地理空間"}, {"word": "分家", "count": 2, "theme": "宗族制度"}, {"word": "太太", "count": 2, "theme": "家庭親屬"}, {"word": "村長", "count": 2, "theme": "工作生活"}, {"word": "炮會", "count": 2, "theme": "宗教信仰"}, {"word": "祭祖", "count": 2, "theme": "宗教信仰"}, {"word": "過繼", "count": 2, "theme": "村落發展"}, {"word": "堅尼地道", "count": 1, "theme": "地理空間"}, {"word": "侯王誕", "count": 1, "theme": "宗教信仰"}, {"word": "公務員", "count": 1, "theme": "工作生活"}, {"word": "同義堂", "count": 1, "theme": "宗教信仰"}, {"word": "大王爺", "count": 1, "theme": "宗教信仰"}, {"word": "村代表", "count": 1, "theme": "村落發展"}, {"word": "漁農署", "count": 1, "theme": "工作生活"}, {"word": "石榴埔", "count": 1, "theme": "地理空間"}, {"word": "裕慶堂", "count": 1, "theme": "宗教信仰"}, {"word": "長發邨", "count": 1, "theme": "地理空間"}, {"word": "伯公", "count": 1, "theme": "宗教信仰"}, {"word": "兒女", "count": 1, "theme": "家庭親屬"}, {"word": "土地", "count": 1, "theme": "村落發展"}, {"word": "婚名", "count": 1, "theme": "傳統習俗"}, {"word": "字輩", "count": 1, "theme": "傳統習俗"}, {"word": "屯門", "count": 1, "theme": "地理空間"}, {"word": "族田", "count": 1, "theme": "村落發展"}, {"word": "月名", "count": 1, "theme": "傳統習俗"}, {"word": "梅窩", "count": 1, "theme": "地理空間"}, {"word": "泥工", "count": 1, "theme": "工作生活"}, {"word": "清明", "count": 1, "theme": "傳統習俗"}, {"word": "灶君", "count": 1, "theme": "宗教信仰"}, {"word": "觀音", "count": 1, "theme": "宗教信仰"}, {"word": "退休", "count": 1, "theme": "工作生活"}, {"word": "重陽", "count": 1, "theme": "傳統習俗"}, {"word": "青衣", "count": 1, "theme": "地理空間"}, {"word": "香港", "count": 1, "theme": "地理空間"}], "concordance": [{"word": "莫裕生堂", "count": 2, "theme": "宗教信仰", "lines": ["…僱香港中文大學考古隊當泥工莫氏宗族23代；三房；<mark>莫裕生堂</mark>（1919建、1973重修、1981落成）；清明…", "…、灶君、觀音；婚名/月名、字輩；過繼；分家村長；<mark>莫裕生堂</mark>；祭祖；分家；過繼；炮會2–18P2–P18；2…"]}, {"word": "莫家村", "count": 2, "theme": "地理空間", "lines": ["P01莫樹齡65<mark>莫家村</mark>32號退休公務員，前任職漁農署；住堅尼地道；莫家…", "…家村32號退休公務員，前任職漁農署；住堅尼地道；<mark>莫家村</mark>32號住11年；夫婦住一樓，兒女住樓上太太莫羅玉…"]}, {"word": "分家", "count": 2, "theme": "宗族制度", "lines": ["…、土地財神、灶君、觀音；婚名/月名、字輩；過繼；<mark>分家</mark>村長；莫裕生堂；祭祖；分家；過繼；炮會2–18P…", "…名/月名、字輩；過繼；分家村長；莫裕生堂；祭祖；<mark>分家</mark>；過繼；炮會2–18P2–P18；22.2.92…"]}, {"word": "太太", "count": 2, "theme": "家庭親屬", "lines": ["…道；莫家村32號住11年；夫婦住一樓，兒女住樓上<mark>太太</mark>莫羅玉妹（60歲，石榴埔嫁來）；四子四女：麗雲3…", "…學村代表（任職五年）；村長義務無報酬；族田荒廢；<mark>太太</mark>受僱香港中文大學考古隊當泥工莫氏宗族23代；三房…"]}, {"word": "村長", "count": 2, "theme": "工作生活", "lines": ["…衣長發邨；兩幼子在梅窩讀中學村代表（任職五年）；<mark>村長</mark>義務無報酬；族田荒廢；太太受僱香港中文大學考古隊…", "…地財神、灶君、觀音；婚名/月名、字輩；過繼；分家<mark>村長</mark>；莫裕生堂；祭祖；分家；過繼；炮會2–18P2–…"]}, {"word": "炮會", "count": 2, "theme": "宗教信仰", "lines": ["…建、1973重修、1981落成）；清明重陽祭祖；<mark>炮會</mark>（裕慶堂／同義堂）；侯王誕；伯公、大王爺、土地財…", "…輩；過繼；分家村長；莫裕生堂；祭祖；分家；過繼；<mark>炮會</mark>2–18P2–P18；22.2.92；7.3.9…"]}, {"word": "祭祖", "count": 2, "theme": "宗教信仰", "lines": ["…919建、1973重修、1981落成）；清明重陽<mark>祭祖</mark>；炮會（裕慶堂／同義堂）；侯王誕；伯公、大王爺、…", "…音；婚名/月名、字輩；過繼；分家村長；莫裕生堂；<mark>祭祖</mark>；分家；過繼；炮會2–18P2–P18；22.2…"]}, {"word": "過繼", "count": 2, "theme": "村落發展", "lines": ["…大王爺、土地財神、灶君、觀音；婚名/月名、字輩；<mark>過繼</mark>；分家村長；莫裕生堂；祭祖；分家；過繼；炮會2–…", "…名、字輩；過繼；分家村長；莫裕生堂；祭祖；分家；<mark>過繼</mark>；炮會2–18P2–P18；22.2.92；7.…"]}, {"word": "堅尼地道", "count": 1, "theme": "地理空間", "lines": ["…樹齡65莫家村32號退休公務員，前任職漁農署；住<mark>堅尼地道</mark>；莫家村32號住11年；夫婦住一樓，兒女住樓上太…"]}, {"word": "侯王誕", "count": 1, "theme": "宗教信仰", "lines": ["…1落成）；清明重陽祭祖；炮會（裕慶堂／同義堂）；<mark>侯王誕</mark>；伯公、大王爺、土地財神、灶君、觀音；婚名/月名…"]}, {"word": "公務員", "count": 1, "theme": "工作生活", "lines": ["P01莫樹齡65莫家村32號退休<mark>公務員</mark>，前任職漁農署；住堅尼地道；莫家村32號住11年…"]}, {"word": "同義堂", "count": 1, "theme": "宗教信仰", "lines": ["…修、1981落成）；清明重陽祭祖；炮會（裕慶堂／<mark>同義堂</mark>）；侯王誕；伯公、大王爺、土地財神、灶君、觀音；…"]}, {"word": "大王爺", "count": 1, "theme": "宗教信仰", "lines": ["…重陽祭祖；炮會（裕慶堂／同義堂）；侯王誕；伯公、<mark>大王爺</mark>、土地財神、灶君、觀音；婚名/月名、字輩；過繼；…"]}, {"word": "村代表", "count": 1, "theme": "村落發展", "lines": ["…女等住屯門蝴蝶邨／青衣長發邨；兩幼子在梅窩讀中學<mark>村代表</mark>（任職五年）；村長義務無報酬；族田荒廢；太太受僱…"]}], "network": {"nodes": [{"id": "SELF", "label": "莫樹齡", "type": "self", "village": "莫家村", "x": 400, "y": 340, "size": 23}, {"id": "V0", "label": "下嶺皮村", "type": "village", "village": "下嶺皮村", "x": 400.0, "y": 172.0, "size": 16}, {"id": "V1", "label": "上嶺皮村", "type": "village", "village": "上嶺皮村", "x": 559.8, "y": 288.1, "size": 16}, {"id": "V2", "label": "石榴埔村", "type": "village", "village": "石榴埔村", "x": 498.7, "y": 475.9, "size": 17}, {"id": "V3", "label": "莫家村", "type": "village", "village": "莫家村", "x": 301.3, "y": 475.9, "size": 13}, {"id": "V4", "label": "黃家圍", "type": "village", "village": "黃家圍", "x": 240.2, "y": 288.1, "size": 17}, {"id": "U2", "label": "楊先生", "type": "person", "village": "下嶺皮村", "x": 296.2, "y": 77.8, "size": 13}, {"id": "U8", "label": "孔伯", "type": "person", "village": "下嶺皮村", "x": 363.4, "y": 50.3, "size": 9}, {"id": "U10", "label": "孔吉祥", "type": "person", "village": "下嶺皮村", "x": 437.9, "y": 40.4, "size": 8}, {"id": "U11", "label": "孔太", "type": "person", "village": "下嶺皮村", "x": 503.8, "y": 77.8, "size": 8}, {"id": "U1", "label": "何福林（何伯）", "type": "person", "village": "上嶺皮村", "x": 624.6, "y": 169.5, "size": 13}, {"id": "U3", "label": "鄭滿洪", "type": "person", "village": "上嶺皮村", "x": 677.7, "y": 249.8, "size": 13}, {"id": "U12", "label": "李先生（福記號老闆）", "type": "person", "village": "上嶺皮村", "x": 701.9, "y": 346.3, "size": 8}, {"id": "U5", "label": "羅錦輝（原名羅金帶）", "type": "person", "village": "石榴埔村", "x": 617.3, "y": 519.8, "size": 11}, {"id": "U9", "label": "羅際群", "type": "person", "village": "石榴埔村", "x": 507.5, "y": 611.5, "size": 9}, {"id": "U6", "label": "莫羅玉妹", "type": "person", "village": "莫家村", "x": 296.2, "y": 602.2, "size": 10}, {"id": "U7", "label": "吳嬸", "type": "person", "village": "莫家村", "x": 175.0, "y": 526.1, "size": 10}, {"id": "U0", "label": "黃結林", "type": "person", "village": "黃家圍", "x": 119.1, "y": 364.8, "size": 13}, {"id": "U4", "label": "黃樹根", "type": "person", "village": "黃家圍", "x": 109.9, "y": 307.0, "size": 12}, {"id": "U13", "label": "黃偉民", "type": "person", "village": "黃家圍", "x": 112.8, "y": 246.7, "size": 8}, {"id": "U14", "label": "黃先生之兒子", "type": "person", "village": "黃家圍", "x": 154.6, "y": 201.1, "size": 8}, {"id": "U15", "label": "黃樹根之兒子", "type": "person", "village": "黃家圍", "x": 179.8, "y": 148.3, "size": 8}], "edges": [{"s": "SELF", "t": "V0", "type": "self_village", "w": 15}, {"s": "SELF", "t": "V1", "type": "self_village", "w": 17}, {"s": "SELF", "t": "V2", "type": "self_village", "w": 14}, {"s": "SELF", "t": "V3", "type": "self_village", "w": 43}, {"s": "SELF", "t": "V4", "type": "self_village", "w": 23}, {"s": "V1", "t": "V4", "type": "village_link", "w": 108}, {"s": "V0", "t": "V4", "type": "village_link", "w": 75}, {"s": "V2", "t": "V4", "type": "village_link", "w": 73}, {"s": "V1", "t": "V2", "type": "village_link", "w": 57}, {"s": "V0", "t": "V1", "type": "village_link", "w": 56}, {"s": "V3", "t": "V4", "type": "village_link", "w": 48}, {"s": "V0", "t": "V2", "type": "village_link", "w": 36}, {"s": "V2", "t": "V3", "type": "village_link", "w": 35}, {"s": "V1", "t": "V3", "type": "village_link", "w": 35}, {"s": "V0", "t": "V3", "type": "village_link", "w": 20}, {"s": "SELF", "t": "U2", "type": "self_person", "w": 8}, {"s": "V0", "t": "U2", "type": "person_village", "w": 1}, {"s": "SELF", "t": "U8", "type": "self_person", "w": 4}, {"s": "V0", "t": "U8", "type": "person_village", "w": 1}, {"s": "SELF", "t": "U10", "type": "self_person", "w": 3}, {"s": "V0", "t": "U10", "type": "person_village", "w": 1}, {"s": "SELF", "t": "U11", "type": "self_person", "w": 3}, {"s": "V0", "t": "U11", "type": "person_village", "w": 1}, {"s": "SELF", "t": "U1", "type": "self_person", "w": 10}, {"s": "V1", "t": "U1", "type": "person_village", "w": 1}, {"s": "SELF", "t": "U3", "type": "self_person", "w": 8}, {"s": "V1", "t": "U3", "type": "person_village", "w": 1}, {"s": "SELF", "t": "U12", "type": "self_person", "w": 3}, {"s": "V1", "t": "U12", "type": "person_village", "w": 1}, {"s": "SELF", "t": "U5", "type": "self_person", "w": 6}, {"s": "V2", "t": "U5", "type": "person_village", "w": 1}, {"s": "SELF", "t": "U9", "type": "self_person", "w": 4}, {"s": "V2", "t": "U9", "type": "person_village", "w": 1}, {"s": "SELF", "t": "U6", "type": "self_person", "w": 5}, {"s": "V3", "t": "U6", "type": "person_village", "w": 1}, {"s": "SELF", "t": "U7", "type": "self_person", "w": 5}, {"s": "V3", "t": "U7", "type": "person_village", "w": 1}, {"s": "SELF", "t": "U0", "type": "self_person", "w": 14}, {"s": "V4", "t": "U0", "type": "person_village", "w": 1}, {"s": "SELF", "t": "U4", "type": "self_person", "w": 7}, {"s": "V4", "t": "U4", "type": "person_village", "w": 1}, {"s": "SELF", "t": "U13", "type": "self_person", "w": 3}, {"s": "V4", "t": "U13", "type": "person_village", "w": 1}, {"s": "SELF", "t": "U14", "type": "self_person", "w": 3}, {"s": "V4", "t": "U14", "type": "person_village", "w": 1}, {"s": "SELF", "t": "U15", "type": "self_person", "w": 3}, {"s": "V4", "t": "U15", "type": "person_village", "w": 1}, {"s": "U0", "t": "U4", "type": "person_link", "w": 40}, {"s": "U0", "t": "U13", "type": "person_link", "w": 22}, {"s": "U4", "t": "U13", "type": "person_link", "w": 20}, {"s": "U0", "t": "U3", "type": "person_link", "w": 20}, {"s": "U3", "t": "U4", "type": "person_link", "w": 19}, {"s": "U0", "t": "U1", "type": "person_link", "w": 15}, {"s": "U6", "t": "U7", "type": "person_link", "w": 14}, {"s": "U0", "t": "U5", "type": "person_link", "w": 13}, {"s": "U1", "t": "U3", "type": "person_link", "w": 12}, {"s": "U0", "t": "U2", "type": "person_link", "w": 11}, {"s": "U3", "t": "U5", "type": "person_link", "w": 10}, {"s": "U1", "t": "U4", "type": "person_link", "w": 10}, {"s": "U4", "t": "U5", "type": "person_link", "w": 9}, {"s": "U0", "t": "U15", "type": "person_link", "w": 9}, {"s": "U0", "t": "U11", "type": "person_link", "w": 9}, {"s": "U4", "t": "U15", "type": "person_link", "w": 8}, {"s": "U12", "t": "U15", "type": "person_link", "w": 8}, {"s": "U1", "t": "U13", "type": "person_link", "w": 8}], "selfVillage": "莫家村"}, "caseNo": 24};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const colors = {'宗教信仰':'#285b59','宗族制度':'#8b3a3a','工作生活':'#9a6b1f','遷移居住':'#5a4a8c',
+  '地方傳說':'#7a3d6e','村落土地':'#2f6b46','婚姻家庭':'#9a4a4a','傳統習俗':'#6b633f','地理空間':'#2b5f8a'};
+
+document.getElementById('metaLine').textContent =
+  D.record_id + ' · ' + D.village + ' · ' + D.age + ' · 頁碼 ' + D.page +
+  ' · 來源 ' + D.source_doc + ' · 訪問紀錄 ' + D.interview;
+document.getElementById('stats').innerHTML = [
+  ['Tokens', D.tokens], ['Unique terms', D.unique], ['Person', '1'], ['Village', D.village]
+].map(x => '<div class="stat"><b>'+esc(x[1])+'</b><span>'+x[0]+'</span></div>').join('');
+
+const maxC = D.results.length ? D.results[0].count : 1;
+document.getElementById('cloud').innerHTML = D.results.map(r => {
+  const size = 12 + Math.round(22 * r.count / maxC);
+  const color = colors[r.theme] || '#444';
+  return '<span style="font-size:'+size+'px;color:'+color+'" title="'+esc(r.word)+'：'+r.count+' 次／'+esc(r.theme)+'">'+esc(r.word)+'</span>';
+}).join('');
+
+document.getElementById('table').innerHTML = '<table><tr><th>#</th><th>詞語</th><th>次數</th><th>主題</th><th></th></tr>' +
+  D.results.map((r,i) => '<tr><td>'+(i+1)+'</td><td>'+esc(r.word)+'</td><td>'+r.count+'</td>'+
+    '<td>'+esc(r.theme)+'</td><td><span class="bar" style="width:'+(r.count/maxC*110)+'px"></span></td></tr>').join('') + '</table>';
+
+document.getElementById('conc').innerHTML = D.concordance.map(c =>
+  '<div class="conc"><h3>'+esc(c.word)+' <span class="theme">'+c.count+' 次 · '+esc(c.theme)+'</span></h3>' +
+  c.lines.map(l => '<p>'+l+'</p>').join('') + '</div>').join('');
+
+document.getElementById('about').innerHTML =
+  '<div class="note"><p><b>人物：</b>'+esc(D.person)+'（'+esc(D.record_id)+'）</p>' +
+  D.fields.map(f => '<p><b>'+esc(f[0])+'：</b>'+esc(f[1])+'</p>').join('') +
+  '<p><b>來源工作簿：</b>'+esc(D.source)+'　<b>原始檔：</b>'+esc(D.source_doc)+'</p>' +
+  '<hr><p>詞頻以「人物資料」工作表該人物的各欄文字合併為語料，使用最長詞優先、不重疊配對計算；' +
+  '候選詞取自五份分析表的「高頻詞」工作表。Concordance 顯示詞語前後各約 24 字的上下文。' +
+  '此為單一人物的示範檔，可透過 iframe 嵌入 QGIS 資料頁：</p>' +
+  '<p><code>&lt;iframe src="voyant/'+esc(D.record_id)+'.html" width="100%" height="620" frameborder="0"&gt;&lt;/iframe&gt;</code></p></div>';
+
+const net = D.network;
+net.nodes.forEach(n => { n.x0 = n.x; n.y0 = n.y; });
+const svg = document.getElementById('net');
+const NS = 'http://www.w3.org/2000/svg';
+const vcolor = {'下嶺皮村':'#285b59','上嶺皮村':'#8b3a3a','石榴埔村':'#9a6b1f','莫家村':'#5a4a8c',
+  '黃家圍':'#2f6b46','龍井頭':'#6b633f'};
+let focus = null, mode = 'both', drag = null;
+function el(tag, attrs, text){
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (text != null) n.textContent = text;
+  return n;
+}
+function svgPt(e){
+  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+function nodeById(id){ return net.nodes.find(n => n.id === id); }
+function nodeVisible(n){
+  if (n.type === 'self') return true;
+  if (mode === 'village') return n.type === 'village';
+  if (mode === 'person') return n.type === 'person';
+  return true;
+}
+function edgeVisible(e){
+  const a = nodeById(e.s), b = nodeById(e.t);
+  return !!a && !!b && nodeVisible(a) && nodeVisible(b) &&
+    (mode !== 'village' || e.type === 'self_village' || e.type === 'village_link') &&
+    (mode !== 'person' || e.type === 'self_person' || e.type === 'person_link');
+}
+function edgeColor(e){
+  if (e.type === 'self_village') return '#285b59';
+  if (e.type === 'village_link') return '#a89a80';
+  if (e.type === 'self_person') return '#8b3a3a';
+  return '#bdb8ae';
+}
+function edgeDash(e){
+  return (e.type === 'village_link' || e.type === 'person_link' || e.type === 'person_village') ? '4 3' : '';
+}
+function widthFactor(e){
+  return e.type === 'self_village' ? 1.2 : e.type === 'self_person' ? 1.0 : 0.8;
+}
+function updateLines(){
+  svg.querySelectorAll('line').forEach(l => {
+    const a = nodeById(l.getAttribute('data-s')), b = nodeById(l.getAttribute('data-t'));
+    if (!a || !b) return;
+    l.setAttribute('x1', a.x); l.setAttribute('y1', a.y);
+    l.setAttribute('x2', b.x); l.setAttribute('y2', b.y);
+  });
+}
+function drawNet(){
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  const gE = el('g',{}), gN = el('g',{});
+  svg.appendChild(gE); svg.appendChild(gN);
+  const vis = net.edges.filter(edgeVisible);
+  const maxW = Math.max(1, ...vis.map(e => e.w || 0));
+  vis.slice().sort((a,b) => (a.w||0) - (b.w||0)).forEach(e => {
+    const a = nodeById(e.s), b = nodeById(e.t);
+    const width = (0.8 + 4.2 * Math.pow((e.w||0)/maxW, 0.8)) * widthFactor(e);
+    const line = el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:edgeColor(e),
+      'stroke-width':width.toFixed(2),'stroke-opacity':0.85,'stroke-dasharray':edgeDash(e),
+      'data-s':e.s,'data-t':e.t});
+    line.appendChild(el('title',{},e.type.replace(/_/g,' ') + ' · 共享詞次 ' + (e.w||0)));
+    gE.appendChild(line);
+  });
+  net.nodes.filter(nodeVisible).forEach(n => {
+    const g = el('g',{'class':'nd','data-id':n.id,transform:'translate('+n.x+','+n.y+')'});
+    const fill = n.type === 'self' ? '#285b59' : (vcolor[n.village] || '#777169');
+    g.appendChild(el('circle',{cx:0,cy:0,r:n.size,fill:fill,stroke:'#fff','stroke-width':1.5}));
+    const anchor = n.x0 > 560 ? 'end' : n.x0 < 240 ? 'start' : 'middle';
+    const dx = n.x0 > 560 ? -n.size-6 : n.x0 < 240 ? n.size+6 : 0;
+    const dy = n.type === 'person' ? -n.size-6 : n.size+15;
+    g.appendChild(el('text',{'class':'lb',x:dx,y:dy,'text-anchor':anchor},n.label));
+    g.appendChild(el('title',{},n.type + ' · ' + n.label + ' · ' + n.village));
+    g.addEventListener('mouseenter',()=>{ if(!drag){ focus=n.id; applyFocus(); } });
+    g.addEventListener('mouseleave',()=>{ if(!drag){ focus=null; applyFocus(); } });
+    g.addEventListener('pointerdown',ev=>{
+      ev.preventDefault();
+      const p = svgPt(ev);
+      drag = {id:n.id, dx:n.x-p.x, dy:n.y-p.y};
+      try { g.setPointerCapture(ev.pointerId); } catch(err) {}
+      g.style.cursor = 'grabbing';
+    });
+    g.addEventListener('pointermove',ev=>{
+      if(!drag || drag.id !== n.id) return;
+      const p = svgPt(ev);
+      n.x = p.x + drag.dx; n.y = p.y + drag.dy;
+      g.setAttribute('transform','translate('+n.x+','+n.y+')');
+      updateLines();
+    });
+    const endDrag = ev => {
+      if(drag && drag.id === n.id){
+        drag = null; g.style.cursor = 'grab';
+        try { g.releasePointerCapture(ev.pointerId); } catch(err) {}
+      }
+    };
+    g.addEventListener('pointerup',endDrag);
+    g.addEventListener('pointercancel',endDrag);
+    gN.appendChild(g);
+  });
+  applyFocus();
+}
+function applyFocus(){
+  const near = new Set();
+  if (focus) {
+    near.add(focus);
+    net.edges.filter(edgeVisible).forEach(e => {
+      if (e.s === focus) near.add(e.t);
+      if (e.t === focus) near.add(e.s);
+    });
+  }
+  svg.querySelectorAll('[data-id]').forEach(g => {
+    g.classList.toggle('dim', !!focus && !near.has(g.getAttribute('data-id')));
+  });
+  svg.querySelectorAll('line').forEach(l => {
+    l.classList.toggle('dim', !!focus && l.getAttribute('data-s') !== focus && l.getAttribute('data-t') !== focus);
+  });
+}
+document.querySelectorAll('.netbar button[data-mode]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.netbar button[data-mode]').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); mode = b.dataset.mode; focus = null; drawNet();
+}));
+document.getElementById('netReset').addEventListener('click', () => {
+  mode='both'; focus=null; drag=null;
+  net.nodes.forEach(n => { n.x = n.x0; n.y = n.y0; });
+  document.querySelectorAll('.netbar button[data-mode]').forEach(x => x.classList.toggle('on', x.dataset.mode==='both'));
+  drawNet();
+});
+drawNet();
+
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  document.getElementById(b.dataset.tab).classList.add('on');
+}));
+</script>
+</body></html>

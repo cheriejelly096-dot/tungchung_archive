@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>東涌田野檔案室 · 模式選擇</title>
+<style>
+:root{--board:#e7d9bd;--paper:#f9f2e3;--folder:#e3cfa4;--ink:#3a3126;--muted:#8a765c;
+      --red:#b15346;--teal:#285b59;--line:#c6b392;--line2:#bda782;--chip:#f2e5ca;--cam:#4a4439}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"STKaiti","KaiTi","Noto Sans TC",sans-serif;
+ font-size:14px;line-height:1.7;background-color:var(--board);
+ background-image:radial-gradient(rgba(140,115,80,.18) 1px,transparent 1px);background-size:15px 15px}
+header{background:rgba(249,242,227,.94);border-bottom:1px solid var(--line);padding:11px 24px;
+ display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:12px;flex-wrap:wrap}
+header .id{font-family:ui-monospace,monospace;letter-spacing:1px;color:var(--muted)}
+header b{color:var(--red);font-weight:500}
+.wrap{max-width:1060px;margin:0 auto;padding:24px 22px 46px}
+.hero{text-align:center;margin-bottom:10px}
+.stamp{display:inline-block;color:var(--red);border:2px double var(--red);padding:3px 11px;
+ font-size:11px;letter-spacing:3px;transform:rotate(-3deg);opacity:.8}
+h1{font-size:27px;font-weight:500;margin:12px 0 5px}
+.sub{font-size:12px;color:var(--muted)}
+.tipBar{background:var(--folder);border:1px solid var(--line2);border-left:4px solid var(--red);
+ padding:8px 14px;font-size:11px;color:#6a573d;max-width:760px;margin:0 auto 14px;text-align:center}
+.stage{position:relative;min-height:430px}
+.camera{background:var(--cam);border:1px solid #2d2922;border-radius:18px;padding:18px 22px 20px;
+ box-shadow:5px 8px 0 rgba(80,60,35,.18);max-width:760px;margin:0 auto;color:#efe4cc}
+.vf{position:relative;height:220px;border:8px solid #2b2822;border-radius:5px;overflow:hidden;
+ background:linear-gradient(#efe2c6 0%,#dfcfae 58%,#cdb98f 100%)}
+.scene{position:absolute;inset:0}
+.hill{position:absolute;bottom:-70px;width:78%;height:230px;border-radius:50% 50% 0 0;opacity:.85}
+.h1{left:-12%;background:#c9b58d}.h2{right:-10%;background:#b9a67f}.h3{left:30%;bottom:-100px;background:#a99673;height:190px;width:48%}
+.vpin{position:absolute;bottom:34px;transform:translateX(-50%);text-align:center;font-size:10px;color:#5d4f3a}
+.vpin i{display:block;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--paper);margin:0 auto 3px}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.28) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(255,255,255,.28) 1px,transparent 1px);background-size:33.333% 33.333%;pointer-events:none}
+.focus{position:absolute;left:50%;top:50%;width:150px;height:100px;transform:translate(-50%,-50%);
+ border:2px solid rgba(249,242,227,.9);box-shadow:0 0 0 2px rgba(43,40,34,.5)}
+.focus::before,.focus::after{content:'';position:absolute;background:var(--paper)}
+.focus::before{left:50%;top:-10px;bottom:-10px;width:1px}.focus::after{top:50%;left:-10px;right:-10px;height:1px}
+.vfTop,.vfBottom{position:absolute;left:12px;right:12px;display:flex;justify-content:space-between;
+ font-family:ui-monospace,monospace;font-size:10px;color:#fff;text-shadow:0 1px 2px #000;letter-spacing:1px}
+.vfTop{top:8px}.vfBottom{bottom:8px}
+.camRow{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:18px}
+.shutter{width:62px;height:62px;border-radius:50%;border:5px solid #d9cbb0;background:var(--red);
+ color:#fff;font-size:11px;cursor:pointer;box-shadow:0 3px 0 #6f3a32}
+.shutter:active{transform:translateY(2px);box-shadow:0 1px 0 #6f3a32}
+.camHint{font-size:11px;color:#d9cbb0;max-width:250px}
+.dossier{display:none;max-width:820px;margin:0 auto;background:var(--folder);border:1px solid var(--line2);
+ border-radius:3px;padding:26px 30px 24px;box-shadow:5px 8px 0 rgba(110,85,50,.14);animation:rise .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(24px) rotate(-1deg)}to{opacity:1;transform:none}}
+.dossierHead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+ border-bottom:1px dashed var(--line2);padding-bottom:10px;margin-bottom:18px;font-size:11px;color:#6a573d}
+.dossierHead b{color:var(--red);font-size:14px;font-weight:500}
+.papers{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.paper{position:relative;background:var(--paper);border:1px solid var(--line2);padding:22px 20px;
+ box-shadow:2px 4px 0 rgba(110,85,50,.10);min-height:220px;text-decoration:none;color:var(--ink);display:block}
+.paper:nth-child(1){transform:rotate(-1deg)}.paper:nth-child(2){transform:rotate(1deg)}
+.paper:hover{border-color:var(--red);transform:rotate(0deg)}
+.paper .clip{position:absolute;right:16px;top:-13px;width:24px;height:34px;border:2px solid #9b9484;border-radius:12px}
+.paper .no{font-family:ui-monospace,monospace;font-size:10px;color:var(--muted);letter-spacing:2px}
+.paper h2{font-size:20px;margin:5px 0 7px;font-weight:500;color:var(--red)}
+.paper p{font-size:12px;margin:0 0 14px}
+.paper .enter{display:inline-block;background:var(--folder);border:1px solid var(--line2);border-radius:3px;
+ padding:7px 14px;color:var(--red);font-size:12px}
+.reset{display:block;margin:20px auto 0;background:var(--paper);border:1px solid var(--line2);
+ border-radius:10px;padding:6px 14px;cursor:pointer;font-size:11px;color:var(--teal)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;border-radius:10px}
+.flash.on{animation:flash .5s ease-out}
+@keyframes flash{0%{opacity:0}25%{opacity:.95}100%{opacity:0}}
+.foot{text-align:center;font-size:11px;color:var(--muted);margin-top:22px;border-top:1px dashed var(--line);padding-top:12px}
+.stage.developed .camera{display:none}
+.stage.developed .dossier{display:block}
+@media(max-width:760px){.papers{grid-template-columns:1fr}.stage{min-height:auto}.paper:nth-child(2){transform:none}}
+</style>
+</head>
+<body>
+<header><span>東涌田野檔案室　<span class="id">FIELD CAMERA / ARCHIVE</span></span><span><b>拍下照片，打開檔案</b></span></header>
+<div class="wrap">
+  <div class="hero"><span class="stamp">田野檔案</span><h1>先拍下東涌，再打開檔案</h1>
+    <div class="sub">對準村落 → 按下快門 → 照片變成兩張紙</div></div>
+  <div class="tipBar">這頁只有一個動作：按快門。照片顯影後，點其中一張紙即可進入模式；隨時可按「↺ 再拍一次」回到這裡。</div>
+  <div class="stage" id="stage">
+    <section class="camera">
+      <div class="vf">
+        <div class="scene"><div class="hill h1"></div><div class="hill h2"></div><div class="hill h3"></div>
+          <div class="vpin" style="left:20%"><i></i>下嶺皮</div>
+          <div class="vpin" style="left:40%"><i></i>黃家圍</div>
+          <div class="vpin" style="left:60%"><i></i>石榴埔</div>
+          <div class="vpin" style="left:82%"><i></i>莫家</div></div>
+        <div class="grid"></div><div class="focus"></div>
+        <div class="vfTop"><span>FIELD CAM / 01</span><span>TUNG CHUNG</span></div>
+        <div class="vfBottom"><span>村落層級 · 近似位置</span><span>39 份人物紀錄</span></div>
+      </div>
+      <div class="camRow"><button class="shutter" type="button" onclick="shoot()" title="按下快門，把田野照片放進檔案">快門</button>
+        <div class="camHint">按下快門，這張田野照片會被放進檔案，變成兩個入口。</div></div>
+    </section>
+    <section class="dossier">
+      <div class="dossierHead"><b>拍攝完成 · 田野檔案 01</b><span>照片已轉成兩張紙，請選一張翻開</span></div>
+      <div class="papers">
+        <a class="paper" href="qgis_filter_map.html" title="進入地圖搜索模式">
+          <span class="clip"></span><div class="no">PAPER 01 / SEARCH</div><h2>地圖搜索</h2>
+          <p>把照片放大查閱：依村落、人物、事件與關鍵詞找一筆紀錄；點卡片可看詳情與分析。</p>
+          <span class="enter">翻開地圖搜索 →</span></a>
+        <a class="paper" href="主題步道.html" title="進入主題步道模式">
+          <span class="clip"></span><div class="no">PAPER 02 / TRAILS</div><h2>主題步道</h2>
+          <p>沿五條路線讀村落故事，或用村落比較票並排看詞頻差異；原文句子保留，後加說明有標示。</p>
+          <span class="enter">翻開主題步道 →</span></a>
+      </div>
+      <button class="reset" type="button" onclick="resetCam()" title="回到相機畫面">↺ 再拍一次</button>
+    </section>
+    <div class="flash" id="flash"></div>
+  </div>
+  <div class="foot">位置只到村落層級，屬近似值，不代表受訪者住址；詞頻與比較只反映這批受訪者，不代表全村所有居民。</div>
+</div>
+<script>
+function shoot(){
+  var stage=document.getElementById('stage'), flash=document.getElementById('flash');
+  flash.classList.remove('on'); void flash.offsetWidth; flash.classList.add('on');
+  setTimeout(function(){ stage.classList.add('developed'); }, 380);
+}
+function resetCam(){ document.getElementById('stage').classList.remove('developed'); }
+</script>
+</body></html>
